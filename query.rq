@@ -1,0 +1,13 @@
+PREFIX nmo: <http://nomisma.org/ontology#>
+PREFIX crro: <http://numismatics.org/crro/id/>
+
+SELECT ?type ?object ?weight ?diameter WHERE {
+  VALUES ?type {
+    crro:rrc-44.5 crro:rrc-53.2 crro:rrc-139.1 crro:rrc-158.1
+    crro:rrc-234.1 crro:rrc-286.1 crro:rrc-340.1 crro:rrc-341.1
+    crro:rrc-443.1 crro:rrc-480.10 crro:rrc-508.3 crro:rrc-544.14
+  }
+  ?object nmo:hasTypeSeriesItem ?type .
+  OPTIONAL { ?object nmo:hasWeight ?weight . }
+  OPTIONAL { ?object nmo:hasDiameter ?diameter . }
+}
